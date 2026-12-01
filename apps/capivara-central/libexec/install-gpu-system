@@ -30,6 +30,40 @@ esac
 echo ">>> GPU detectada: ${VENDOR}"
 
 FEDORA="$(rpm -E %fedora)"
+# Key fingerprints published at https://rpmfusion.org/keys
+FREE_FINGERPRINT=e9a491a3de247814e7e067eae06f8ecdd651ff2e
+NONFREE_FINGERPRINT=79bdb88f9bbf73910fd4095b6a2af96194843c65
+
+# Verifies an RPM Fusion release package against a keyring that holds only the
+# key with the given fingerprint. Arguments: kind, fingerprint, work directory.
+verify_release() {
+    local name="rpmfusion-$1-release" db="$3/db-$1" keys
+    local key="/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-$1-fedora-2020"
+    rpmkeys --dbpath "$db" --import "$key" || return 1
+    keys="$(LC_ALL=C rpmkeys --dbpath "$db" --list)" || return 1
+    [ "$(printf '%s\n' "$keys" | wc -l)" -eq 1 ] && [ "${keys%% *}" = "$2" ] || return 1
+    LC_ALL=C rpmkeys --dbpath "$db" -K "$3/$name.rpm" | grep -qx ".*: digests signatures OK" || return 1
+    [ "$(rpm --dbpath "$db" -qp --qf '%{NAME} %{VERSION} %{ARCH}' "$3/$name.rpm")" = "$name ${FEDORA} noarch" ]
+}
+
+# Enables RPM Fusion. Does nothing if both release packages are installed.
+enable_rpmfusion() {
+    rpm -q rpmfusion-free-release rpmfusion-nonfree-release >/dev/null 2>&1 && return 0
+    local kind
+    work="$(mktemp -d)" || return 1
+    trap 'rm -rf "$work"' EXIT
+    dnf install -y distribution-gpg-keys \
+        || { echo "ERRO: não consegui obter as chaves do RPM Fusion."; return 1; }
+    for kind in free nonfree; do
+        curl -fsSL --connect-timeout 30 --max-time 300 -o "$work/rpmfusion-$kind-release.rpm" \
+          "https://mirrors.rpmfusion.org/$kind/fedora/rpmfusion-$kind-release-${FEDORA}.noarch.rpm" \
+            || { echo "ERRO: não consegui baixar os pacotes do RPM Fusion."; return 1; }
+    done
+    { verify_release free "$FREE_FINGERPRINT" "$work" && verify_release nonfree "$NONFREE_FINGERPRINT" "$work"; } \
+        || { echo "ERRO: não consegui verificar os pacotes do RPM Fusion."; return 1; }
+    dnf install -y "$work/rpmfusion-free-release.rpm" "$work/rpmfusion-nonfree-release.rpm" \
+        || { echo "ERRO: não consegui habilitar o RPM Fusion."; return 1; }
+}
 
 case "$VENDOR" in
   amd)
@@ -39,10 +73,7 @@ case "$VENDOR" in
     ;;
   nvidia)
     echo ">>> Habilitando RPM Fusion (free + nonfree) para o driver NVIDIA + CUDA"
-    dnf install -y \
-      "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${FEDORA}.noarch.rpm" \
-      "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${FEDORA}.noarch.rpm" \
-      || echo "AVISO: RPM Fusion talvez já esteja habilitado; seguindo."
+    enable_rpmfusion || exit 1
     echo ">>> Instalando o driver NVIDIA e as bibliotecas CUDA (pode demorar)"
     dnf install -y akmod-nvidia xorg-x11-drv-nvidia-cuda \
         || { echo "ERRO: falha ao instalar o driver NVIDIA/CUDA."; exit 1; }

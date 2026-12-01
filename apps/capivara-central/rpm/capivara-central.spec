@@ -1,28 +1,28 @@
 Name:           capivara-central
 Version:        0.2.3
-Release:        1%{?dist}.snout
+Release:        2%{?dist}.snout
 Summary:        COS Dev Center — onboarding do CapivaraOS Snout
 
-# App próprio (GPLv3); o ícone "COS Dev" (tile CapivaraOS) é marca reservada.
+# The app is GPLv3; the "COS Dev" icon is a reserved trademark.
 License:        GPL-3.0-or-later AND LicenseRef-CapivaraOS-Trademark
 URL:            https://capivaraos.org
 Source0:        %{name}-%{version}.tar.gz
 BuildArch:      noarch
 
-# UI em GTK4/libadwaita (nativa do GNOME) com backend PyGObject; instalações
-# privilegiadas via polkit. (Port da versão QML/Kirigami do Marsh — PROD-117.)
+# GTK4/libadwaita interface (native to GNOME) with a PyGObject backend;
+# privileged installs use polkit.
 Requires:       python3-gobject
 Requires:       gtk4
 Requires:       libadwaita
 Requires:       polkit
 Requires:       flatpak
-# curl: usado pelo instalador do mise (card "Trilhas de linguagem").
+# curl: used by the mise installer ("Trilhas de linguagem" card).
 Requires:       curl
-# git: template global de hooks do card "GitHub CLI + pre-commit".
+# git: global hook template of the "GitHub CLI + pre-commit" card.
 Requires:       git
-# podman: Open WebUI roda em container rootless (card "Ferramentas de dev").
+# podman: Open WebUI runs in a rootless container ("Ferramentas de dev" card).
 Requires:       podman
-# ptyxis: terminal padrão do GNOME/Fedora para o login interativo do gh.
+# ptyxis: default GNOME/Fedora terminal, for the interactive gh login.
 Requires:       ptyxis
 
 %description
@@ -37,18 +37,18 @@ por polkit. O app nunca roda como root.
 %autosetup -n %{name}-%{version}
 
 %build
-# Nada a compilar: aplicação Python/GTK.
+# Nothing to compile: Python/GTK application.
 
 %install
-# --- Código da aplicação (Python) ---
+# --- Application code (Python) ---
 install -d %{buildroot}%{_datadir}/%{name}
 install -m0644 capivara-central.py %{buildroot}%{_datadir}/%{name}/capivara-central.py
 install -m0644 backend.py          %{buildroot}%{_datadir}/%{name}/backend.py
 
-# --- Launcher em /usr/bin ---
+# --- Launcher in /usr/bin ---
 install -Dm0755 capivara-central %{buildroot}%{_bindir}/capivara-central
 
-# --- Helpers privilegiados/orquestrador em /usr/libexec ---
+# --- Helpers in /usr/libexec ---
 install -Dm0755 libexec/setup-ai                %{buildroot}%{_libexecdir}/%{name}/setup-ai
 install -Dm0755 libexec/install-ai-system       %{buildroot}%{_libexecdir}/%{name}/install-ai-system
 install -Dm0755 libexec/setup-langs             %{buildroot}%{_libexecdir}/%{name}/setup-langs
@@ -65,7 +65,7 @@ install -Dm0755 libexec/upgrade-system          %{buildroot}%{_libexecdir}/%{nam
 install -Dm0644 data/org.capivaraos.central.policy \
     %{buildroot}%{_datadir}/polkit-1/actions/org.capivaraos.central.policy
 
-# --- .desktop + ícone ---
+# --- .desktop and icon ---
 install -Dm0644 data/org.capivaraos.Central.desktop \
     %{buildroot}%{_datadir}/applications/org.capivaraos.Central.desktop
 for S in 48 64 128 256 512; do
@@ -73,7 +73,7 @@ for S in 48 64 128 256 512; do
         %{buildroot}%{_datadir}/icons/hicolor/${S}x${S}/apps/org.capivaraos.Central.png
 done
 
-# --- Autostart de 1º boot (via /etc/skel; abre uma vez no 1º login) ---
+# --- First-boot autostart (through /etc/skel; opens once, at the first login) ---
 install -Dm0644 data/org.capivaraos.Central-autostart.desktop \
     %{buildroot}%{_sysconfdir}/skel/.config/autostart/org.capivaraos.Central.desktop
 
@@ -89,6 +89,10 @@ install -Dm0644 data/org.capivaraos.Central-autostart.desktop \
 %{_sysconfdir}/skel/.config/autostart/org.capivaraos.Central.desktop
 
 %changelog
+* Tue Dec 01 2026 CapivaraOS Bot <capivaraos-bot@users.noreply.github.com> - 0.2.3-2.snout
+- The GPU card checks the signature of the RPM Fusion release packages and
+  stops if they cannot be verified, downloaded or installed.
+
 * Mon Sep 21 2026 CapivaraOS Bot <capivaraos-bot@users.noreply.github.com> - 0.2.3-1.snout
 - Ícone do COS Dev regenerado do master de fundo TRANSPARENTE
   (brand-assets/cos-dev-icon.png), sem xadrez/fundo — tamanhos 48/64/128/256/512.
