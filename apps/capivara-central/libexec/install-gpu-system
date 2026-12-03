@@ -13,11 +13,13 @@
 # As linhas iniciadas por ">>> " viram o rótulo de passo grande no app.
 set -uo pipefail
 
+# Reads the PCI vendor ID of each display controller (class 0300, 0302 or 0380):
+# 10de is NVIDIA and 1002 is AMD.
 detect_vendor() {
-    local gpus
-    gpus="$(lspci -nn 2>/dev/null | grep -Ei 'VGA|3D|Display')" || true
-    if echo "$gpus" | grep -Eiq 'NVIDIA'; then echo nvidia; return; fi
-    if echo "$gpus" | grep -Eiq 'AMD|ATI|Radeon'; then echo amd; return; fi
+    local vendors
+    vendors="$(lspci -n 2>/dev/null | awk '$2 ~ /^03(00|02|80):$/ { print substr($3, 1, 4) }')" || true
+    if grep -qx 10de <<<"$vendors"; then echo nvidia; return; fi
+    if grep -qx 1002 <<<"$vendors"; then echo amd; return; fi
     echo unknown
 }
 

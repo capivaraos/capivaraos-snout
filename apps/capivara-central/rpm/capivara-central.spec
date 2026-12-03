@@ -20,6 +20,8 @@ Requires:       flatpak
 Requires:       curl
 # git: global hook template of the "GitHub CLI + pre-commit" card.
 Requires:       git
+# pciutils: lspci, used by the GPU card to find the graphics card.
+Requires:       pciutils
 # podman: Open WebUI runs in a rootless container ("Ferramentas de dev" card).
 Requires:       podman
 # ptyxis: default GNOME/Fedora terminal, for the interactive gh login.
@@ -92,6 +94,8 @@ install -Dm0644 data/org.capivaraos.Central-autostart.desktop \
 * Tue Dec 01 2026 CapivaraOS Bot <capivaraos-bot@users.noreply.github.com> - 0.2.3-2.snout
 - The GPU card checks the signature of the RPM Fusion release packages and
   stops if they cannot be verified, downloaded or installed.
+- The GPU card identifies NVIDIA and AMD graphics cards by their PCI vendor
+  ID. Other graphics cards no longer get the AMD packages.
 
 * Mon Sep 21 2026 CapivaraOS Bot <capivaraos-bot@users.noreply.github.com> - 0.2.3-1.snout
 - Ícone do COS Dev regenerado do master de fundo TRANSPARENTE
