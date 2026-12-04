@@ -39,7 +39,7 @@ Version:        2.0.1
 # "2.0.0-1.<dist>.snout" fica RESERVADO para o LANCAMENTO PUBLICO conjunto das
 # 3 spins (ver PROD-61). NEVRA 2.0.0-0.1.alpha1 < 2.0.0-1, entao o dnf nunca
 # atualiza "pra tras". Builds de dev saem rotulados "preview".
-Release:        1%{?dist}.snout
+Release:        2%{?dist}.snout
 # Rotulo de pre-release (alphaN) no os-release/issue/issue.net/VARIANT. As
 # strings abaixo usam a condicional %%{?cos_label}: se o macro cos_label estiver
 # DEFINIDO, viram "Snout 2.0.0 (<valor>, preview)"; se NAO estiver (caso ATUAL,
@@ -47,7 +47,7 @@ Release:        1%{?dist}.snout
 # os-release, entao o rotulo tem que casar com o nome da ISO. Para um build de
 # preview, defina o macro numa linha logo abaixo do Release (FORA de comentario:
 # o rpm processa a diretiva ATE em linha comentada), por ex.: %%global cos_label alphaN
-Summary:        Identidade visual, wallpapers e branding padrão do CapivaraOS Snout 2.0.0%{?cos_label: (preview)}
+Summary:        Identidade visual, wallpapers e branding padrão do CapivaraOS Snout 2.0.1%{?cos_label: (preview)}
 
 License:        GPL-3.0-or-later AND LicenseRef-CapivaraOS-Trademark
 URL:            https://capivaraos.org
@@ -77,7 +77,7 @@ Requires:       capivaraos-wallpapers >= 2.0.0
 # dconf/posttrans, sem remover o pacote.
 
 %description
-Pacote de identidade visual do CapivaraOS Snout 2.0.0%{?cos_label: (preview)}: wallpapers da
+Pacote de identidade visual do CapivaraOS Snout 2.0.1%{?cos_label: (preview)}: wallpapers da
 marca da série 2.x (os mesmos do Marsh 2.0), conjunto de ícones
 "capivaraos-logo" e "capivaraos-full-logo", tema Plymouth de boot, tela de
 login GDM, /etc/os-release, /etc/issue e wallpaper padrão do GNOME (via
@@ -838,14 +838,14 @@ systemctl enable capivaraos-snapper-setup.service >/dev/null 2>&1 || true
 # escritos aqui (em vez de %files) para evitar conflito de arquivo no dnf.
 cat > %{_sysconfdir}/os-release << 'EOF'
 NAME="CapivaraOS"
-VERSION="Snout 2.0.0%{?cos_label: (%{cos_label}, preview)}"
+VERSION="Snout 2.0.1%{?cos_label: (%{cos_label}, preview)}"
 RELEASE_TYPE=stable
 ID=capivaraos
 ID_LIKE=fedora
 VERSION_ID=45
 VERSION_CODENAME=snout
 PLATFORM_ID="platform:f45"
-PRETTY_NAME="CapivaraOS Snout 2.0.0%{?cos_label: (%{cos_label}, preview)}"
+PRETTY_NAME="CapivaraOS Snout 2.0.1%{?cos_label: (%{cos_label}, preview)}"
 ANSI_COLOR="0;32"
 LOGO=capivaraos-round-logo
 CPE_NAME="cpe:/o:capivaraos:capivaraos:45"
@@ -858,17 +858,17 @@ REDHAT_BUGZILLA_PRODUCT="Fedora"
 REDHAT_BUGZILLA_PRODUCT_VERSION=45
 REDHAT_SUPPORT_PRODUCT="Fedora"
 REDHAT_SUPPORT_PRODUCT_VERSION=45
-VARIANT="Snout 2.0.0%{?cos_label: (%{cos_label}, preview)}"
+VARIANT="Snout 2.0.1%{?cos_label: (%{cos_label}, preview)}"
 VARIANT_ID=snout
 EOF
 
 cat > %{_sysconfdir}/issue << 'EOF'
-CapivaraOS Snout 2.0.0%{?cos_label: (%{cos_label}, preview)} \n \l
+CapivaraOS Snout 2.0.1%{?cos_label: (%{cos_label}, preview)} \n \l
 
 EOF
 
 cat > %{_sysconfdir}/issue.net << 'EOF'
-CapivaraOS Snout 2.0.0%{?cos_label: (%{cos_label}, preview)}
+CapivaraOS Snout 2.0.1%{?cos_label: (%{cos_label}, preview)}
 EOF
 
 # ── Reaplica os-release apos qualquer atualizacao futura do sistema ────────
@@ -892,14 +892,14 @@ EOF
 grep -q '^NAME="CapivaraOS"' %{_prefix}/lib/os-release 2>/dev/null && exit 0
 cat > %{_sysconfdir}/os-release << 'EOF'
 NAME="CapivaraOS"
-VERSION="Snout 2.0.0%{?cos_label: (%{cos_label}, preview)}"
+VERSION="Snout 2.0.1%{?cos_label: (%{cos_label}, preview)}"
 RELEASE_TYPE=stable
 ID=capivaraos
 ID_LIKE=fedora
 VERSION_ID=45
 VERSION_CODENAME=snout
 PLATFORM_ID="platform:f45"
-PRETTY_NAME="CapivaraOS Snout 2.0.0%{?cos_label: (%{cos_label}, preview)}"
+PRETTY_NAME="CapivaraOS Snout 2.0.1%{?cos_label: (%{cos_label}, preview)}"
 ANSI_COLOR="0;32"
 LOGO=capivaraos-round-logo
 CPE_NAME="cpe:/o:capivaraos:capivaraos:45"
@@ -912,17 +912,17 @@ REDHAT_BUGZILLA_PRODUCT="Fedora"
 REDHAT_BUGZILLA_PRODUCT_VERSION=45
 REDHAT_SUPPORT_PRODUCT="Fedora"
 REDHAT_SUPPORT_PRODUCT_VERSION=45
-VARIANT="Snout 2.0.0%{?cos_label: (%{cos_label}, preview)}"
+VARIANT="Snout 2.0.1%{?cos_label: (%{cos_label}, preview)}"
 VARIANT_ID=snout
 EOF
 
 cat > %{_sysconfdir}/issue << 'EOF'
-CapivaraOS Snout 2.0.0%{?cos_label: (%{cos_label}, preview)} \n \l
+CapivaraOS Snout 2.0.1%{?cos_label: (%{cos_label}, preview)} \n \l
 
 EOF
 
 cat > %{_sysconfdir}/issue.net << 'EOF'
-CapivaraOS Snout 2.0.0%{?cos_label: (%{cos_label}, preview)}
+CapivaraOS Snout 2.0.1%{?cos_label: (%{cos_label}, preview)}
 EOF
 
 for kver in $(ls /lib/modules 2>/dev/null); do
@@ -996,10 +996,14 @@ done
 %{_unitdir}/capivaraos-snapper-setup.service
 
 %changelog
+* Thu Dec 03 2026 CapivaraOS <contato@capivaraos.org> - 2.0.1-2.snout
+- Set the system version to 2.0.1 in os-release and issue.
+
 * Mon Nov 09 2026 CapivaraOS <contato@capivaraos.org> - 2.0.1-1.snout
-- Wallpapers movidos para o pacote capivaraos-wallpapers (PROD-187).
-- Nada muda na area de trabalho: mesmos wallpapers, mesmos caminhos, imagens
-  inalteradas. O dnf instala os dois pacotes na mesma transacao.
+- Move the wallpapers to the capivaraos-wallpapers package.
+- Nothing changes on the desktop: same wallpapers, same paths, unchanged
+  images. dnf installs both packages in the same transaction.
+
 * Wed Nov 04 2026 CapivaraOS Project <capivaraos-bot@users.noreply.github.com> - 2.0.0-1
 - Corte de RELEASE ESTAVEL do 2.0 (PROD-181): os-release/issue/issue.net/VARIANT
   e Summary/description agora "CapivaraOS Snout 2.0.0" limpo -- o rotulo de
