@@ -39,7 +39,7 @@ Version:        2.0.1
 # "2.0.0-1.<dist>.snout" fica RESERVADO para o LANCAMENTO PUBLICO conjunto das
 # 3 spins (ver PROD-61). NEVRA 2.0.0-0.1.alpha1 < 2.0.0-1, entao o dnf nunca
 # atualiza "pra tras". Builds de dev saem rotulados "preview".
-Release:        2%{?dist}.snout
+Release:        3%{?dist}.snout
 # Rotulo de pre-release (alphaN) no os-release/issue/issue.net/VARIANT. As
 # strings abaixo usam a condicional %%{?cos_label}: se o macro cos_label estiver
 # DEFINIDO, viram "Snout 2.0.0 (<valor>, preview)"; se NAO estiver (caso ATUAL,
@@ -871,6 +871,20 @@ cat > %{_sysconfdir}/issue.net << 'EOF'
 CapivaraOS Snout 2.0.1%{?cos_label: (%{cos_label}, preview)}
 EOF
 
+# Put the new version in the boot menu titles. kernel-install takes each
+# entry's title from os-release when that kernel is installed, so a kernel
+# installed earlier in the same update keeps the previous version. Only the
+# text after "(<kernel>) " in our own titles changes: the options line, the
+# default entry and the initramfs files are left as they are.
+(
+    . %{_sysconfdir}/os-release || exit 0
+    v=${VERSION//\\/\\\\}; v=${v//&/\\&}; v=${v//|/\\|}
+    for f in /boot/loader/entries/*.conf; do
+        [ -f "$f" ] || continue
+        sed -i "s|^\\(title CapivaraOS ([^)]*)\\) .*|\\1 ${v}|" "$f"
+    done
+) || true
+
 # ── Reaplica os-release apos qualquer atualizacao futura do sistema ────────
 # Ver justificativa detalhada no spec da spin KDE (mesmo mecanismo: garante
 # que o titulo GRUB/BLS de kernels novos nao volte a "Fedora Linux").
@@ -996,6 +1010,10 @@ done
 %{_unitdir}/capivaraos-snapper-setup.service
 
 %changelog
+* Sat Dec 05 2026 CapivaraOS <contato@capivaraos.org> - 2.0.1-3.snout
+- Put the new version in the boot menu titles at the end of an update.
+  Before, they kept the previous version until the next kernel update.
+
 * Thu Dec 03 2026 CapivaraOS <contato@capivaraos.org> - 2.0.1-2.snout
 - Set the system version to 2.0.1 in os-release and issue.
 
