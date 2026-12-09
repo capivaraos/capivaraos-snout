@@ -10,7 +10,7 @@ Espelha o conjunto de pacotes da spin Marsh (KDE, `../capivaraos-marsh/`)
 dock/layout customizado estilo macOS (diferente da Marsh — decisão
 explícita para o Snout).
 
-Este repositório é a **Série 2** (2.0.0), sobre o Fedora 45 (GNOME 51). A Série 1,
+Este repositório é a **Série 2** (2.0.1), sobre o Fedora 45 (GNOME 51). A Série 1,
 baseada no Fedora 44, está congelada em
 [`capivaraos-snout-fedora`](https://github.com/capivaraos/capivaraos-snout-fedora).
 
@@ -87,7 +87,7 @@ sudo dnf install -y lorax rpm-build ImageMagick git createrepo_c \
 ```
 
 Automatiza os três passos abaixo. A ISO final fica em
-`/var/tmp/capivaraos-snout-result/CapivaraOS-Snout-2.0.0-x86_64.iso`.
+`/var/tmp/capivaraos-snout-result/CapivaraOS-Snout-2.0.1-x86_64.iso`.
 
 ## Passo 1 — Construir o RPM `capivaraos-branding`
 
@@ -96,7 +96,7 @@ cd rpm
 ./build-rpm.sh
 ```
 
-Isso gera `~/rpmbuild/RPMS/noarch/capivaraos-branding-2.0.0-*.noarch.rpm`.
+Isso gera `~/rpmbuild/RPMS/noarch/capivaraos-branding-2.0.1-*.noarch.rpm`.
 
 ## Passo 2 — Disponibilizar o RPM como repositório local
 
@@ -124,13 +124,13 @@ python3 ks-flatten.py capivaraos-snout.ks > /var/tmp/capivaraos-snout-flat.ks
 sudo livemedia-creator --ks=/var/tmp/capivaraos-snout-flat.ks \
     --no-virt --resultdir=/var/tmp/capivaraos-snout-result \
     --project="CapivaraOS Snout" --make-iso --iso-only \
-    --iso-name=CapivaraOS-Snout-2.0.0-x86_64.iso \
-    --volid="CapivaraOS Snout 2.0.0" --variant="CapivaraOS Snout" \
+    --iso-name=CapivaraOS-Snout-2.0.1-x86_64.iso \
+    --volid="CapivaraOS Snout 2.0.1" --variant="CapivaraOS Snout" \
     --releasever=44
 ```
 
 A ISO final fica em
-`/var/tmp/capivaraos-snout-result/CapivaraOS-Snout-2.0.0-x86_64.iso`.
+`/var/tmp/capivaraos-snout-result/CapivaraOS-Snout-2.0.1-x86_64.iso`.
 
 Logs úteis em caso de problema:
 - `/var/tmp/capivaraos-snout-result/*.log` (logs do `livemedia-creator`/lorax)
@@ -139,7 +139,7 @@ Logs úteis em caso de problema:
 
 ```bash
 qemu-system-x86_64 -m 4096 -enable-kvm \
-    -cdrom /var/tmp/capivaraos-snout-result/CapivaraOS-Snout-2.0.0-x86_64.iso
+    -cdrom /var/tmp/capivaraos-snout-result/CapivaraOS-Snout-2.0.1-x86_64.iso
 ```
 
 ## Limitações conhecidas
